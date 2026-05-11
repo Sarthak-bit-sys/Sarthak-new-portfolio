@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;500;700;900&display=swap');
+
+@theme {
+  --font-display: "Roboto Slab", serif;
+  --font-body: "Roboto Slab", serif;
+
+  --color-brand-bg: #0a0a0a;
+  --color-brand-bg2: #111111;
+  --color-brand-surface: #181818;
+  --color-brand-border: #222222;
+  --color-brand-text: #f5f5f5;
+  --color-brand-muted: #999999;
+  --color-brand-accent: #e87c3e;
+  --color-brand-accent2: #f0a060;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .btn-contact {
+    @apply border border-white bg-transparent text-white px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all hover:bg-white hover:text-black;
+  }
+
+  .btn-explore {
+    @apply flex items-center gap-2.5 px-7 py-3.5 bg-brand-accent text-white text-[13px] tracking-wider uppercase rounded-full transition-all hover:bg-brand-accent2 hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-block px-6 py-3.5 bg-brand-accent text-white text-xs tracking-wider uppercase rounded-full transition-all hover:bg-brand-accent2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 border border-brand-border bg-transparent text-brand-text text-xs tracking-wider uppercase rounded-full transition-all hover:border-brand-accent hover:text-brand-accent;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
